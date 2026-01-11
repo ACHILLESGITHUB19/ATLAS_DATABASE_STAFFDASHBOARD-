@@ -133,11 +133,13 @@
     display: flex;
     flex-direction: column;
     transition: transform 0.2s;
+    cursor: pointer;
   }
   
   .product-item:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    background-color: #f9f9f9;
   }
   
   .product-image {
@@ -146,6 +148,7 @@
     object-fit: cover;
     border-radius: 5px;
     margin-bottom: 10px;
+    background-color: #f0f0f0;
   }
   
   .product-name {
@@ -171,6 +174,12 @@
     margin-bottom: 10px;
   }
   
+  .product-stock {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+  }
+  
   .product-actions {
     display: flex;
     gap: 10px;
@@ -183,6 +192,7 @@
     border-radius: 3px;
     cursor: pointer;
     border: none;
+    transition: all 0.2s;
   }
   
   .btn-small.edit {
@@ -193,6 +203,11 @@
   .btn-small.delete {
     background: #dc3545;
     color: white;
+  }
+  
+  .btn-small:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
   }
   
   .menu-grid {
@@ -216,15 +231,277 @@
     cursor: pointer;
     box-shadow: 0 4px 8px rgba(0,0,0,0.2);
     z-index: 100;
+    transition: all 0.3s;
   }
   
   .add-product-btn:hover {
     background: #45a049;
     transform: scale(1.1);
   }
+  
+  .stat-card {
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  
+  .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+  }
+  
+  .data-table tr {
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  
+  .data-table tr:hover {
+    background-color: #f5f5f5;
+  }
+  
+  .bar {
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  
+  .bar:hover {
+    opacity: 0.8;
+  }
+  
+  /* Toast notifications */
+  .toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: 5px;
+    color: white;
+    font-weight: 500;
+    z-index: 1001;
+    animation: slideIn 0.3s ease;
+  }
+  
+  .toast.success {
+    background: #4CAF50;
+  }
+  
+  .toast.error {
+    background: #dc3545;
+  }
+  
+  .toast.info {
+    background: #17a2b8;
+  }
+  
+  @keyframes slideIn {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  
+  /* Loading overlay */
+  .loading-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.8);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .loading-overlay.active {
+    display: flex;
+  }
+  
+  .spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #4CAF50;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  /* Error states */
+  .error {
+    border-color: #dc3545 !important;
+  }
+  
+  .error-message {
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: 5px;
+    display: none;
+  }
+  
+  .no-products {
+    text-align: center;
+    padding: 40px;
+    grid-column: 1 / -1;
+    color: #666;
+    font-style: italic;
+  }
+  
+  /* Responsive styles */
+  @media (max-width: 768px) {
+    .menu-grid {
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+    
+    .modal-content {
+      width: 95%;
+      padding: 20px;
+      margin: 10px;
+    }
+    
+    .form-row {
+      flex-direction: column;
+      gap: 0;
+    }
+    
+    .add-product-btn {
+      bottom: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      font-size: 20px;
+    }
+    
+    .product-actions {
+      flex-direction: column;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .menu-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  /* Section styling */
+  .section-content {
+    display: none;
+  }
+  
+  .section-content.active-section {
+    display: block;
+  }
+  
+  /* Inventory specific styles */
+  .inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+  
+  .inventory-item {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    border-left: 4px solid #4CAF50;
+  }
+  
+  .inventory-item.low-stock {
+    border-left-color: #ffc107;
+  }
+  
+  .inventory-item.out-of-stock {
+    border-left-color: #dc3545;
+  }
+  
+  .inventory-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+  
+  .inventory-name {
+    font-weight: 600;
+    font-size: 18px;
+    color: #333;
+  }
+  
+  .inventory-status {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  
+  .status-sufficient {
+    background: #d4edda;
+    color: #155724;
+  }
+  
+  .status-low {
+    background: #fff3cd;
+    color: #856404;
+  }
+  
+  .status-critical {
+    background: #f8d7da;
+    color: #721c24;
+  }
+  
+  .inventory-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  
+  .detail-item {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .detail-label {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 4px;
+  }
+  
+  .detail-value {
+    font-weight: 600;
+    color: #333;
+  }
+  
+  .inventory-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+  }
 </style>
 </head>
 <body>
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer"></div>
+
   <!-- Main Container for Layout -->
   <div class="dashboard-container">
     
@@ -232,19 +509,19 @@
     <nav class="navbar">
       <div class="brandname">
         <div class="logo">
-          <img src="/logo.png" alt="Logo" class="logo-img">
+          <img src="/logo.png" alt="Logo" class="logo-img" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjNENBRjUwIi8+PHBhdGggZD0iTTEwIDE1TDIwIDI1TDMwIDE1IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4='">
         </div>
         <h2>Gray Countryside Cafe Est. 2018</h2>
       </div>
       <div class="logout-container">
-        <a href="/logout"><button onclick="handleLogout()">Logout</button></a>
+        <button onclick="handleLogout()">Logout</button>
       </div>
     </nav>
 
     <!-- Left Column: Dashboard Sidebar -->
     <div class="sidebar">
       <div class="search-section">
-        <input type="text" class="search" id="menuSearch" placeholder="Search menu items..." onkeyup="searchFood(this.value)">
+        <input type="text" class="search" id="menuSearch" placeholder="Search menu items..." onkeyup="debounceSearch(this.value)">
         <div id="menuContainer" class="menu-grid">
           <!-- Products will be dynamically added here -->
         </div>
@@ -269,7 +546,7 @@
     <div class="main-content">
       
       <!-- Add Product Floating Button -->
-      <button class="add-product-btn" onclick="showAddProductModal()">
+      <button class="add-product-btn" onclick="showAddProductModal()" aria-label="Add new product">
         <i class="fas fa-plus"></i>
       </button>
       
@@ -277,16 +554,16 @@
       <div id="dashboardSection" class="section-content active-section">
         <!-- STATS SECTION -->
         <section class="stats-container">
-          <div class="stat-card" id="totalOrdersCard">
+          <div class="stat-card" id="totalOrdersCard" onclick="showSection('history')">
             <h3>Total Orders</h3>
-            <p id="totalOrders"><%= stats.totalOrders || 0 %></p>
+            <p id="totalOrders">0</p>
           </div>
 
-          <div class="stat-card revenue-card" id="revenueCard">
+          <div class="stat-card revenue-card" id="revenueCard" onclick="showSection('sales')">
             <div class="stat-info">
               <h3>Total Revenue</h3>
               <p class="revenue-amount">
-                ₱<span id="totalRevenue" class="revenue-value"><%= stats.totalRevenue %></span>
+                ₱<span id="totalRevenue" class="revenue-value">0.00</span>
               </p>
               <div class="revenue-change">
                 <i class="fas fa-arrow-up"></i>
@@ -298,14 +575,14 @@
             </div>
           </div>
 
-          <div class="stat-card" id="customersCard">
+          <div class="stat-card" id="customersCard" onclick="alert('Customer Analytics - Coming Soon!')">
             <h3>Customers</h3>
-            <p id="totalCustomers"><%= stats.totalCustomers || 0 %></p>
+            <p id="totalCustomers">0</p>
           </div>
 
-          <div class="stat-card" id="productsCard">
+          <div class="stat-card" id="productsCard" onclick="showSection('menu')">
             <h3>Total Products</h3>
-            <p id="totalProducts"><%= stats.totalProducts || 0 %></p>
+            <p id="totalProducts">0</p>
           </div>
         </section>
 
@@ -323,13 +600,13 @@
             <div class="chart-placeholder">
               <div class="mock-chart">
                 <div class="chart-bars">
-                  <div class="bar" style="height: 60%;" data-day="tue" data-amount="2000"></div>
-                  <div class="bar" style="height: 30%;" data-day="wed" data-amount="1000"></div>
-                  <div class="bar" style="height: 45%;" data-day="thu" data-amount="1500"></div>
-                  <div class="bar" style="height: 75%;" data-day="fri" data-amount="2500"></div>
-                  <div class="bar" style="height: 90%;" data-day="sat" data-amount="3000"></div>
-                  <div class="bar" style="height: 50%;" data-day="sun" data-amount="1700"></div>
-                  <div class="bar" style="height: 40%;" data-day="mon" data-amount="1300"></div>
+                  <div class="bar" style="height: 60%;" data-day="tue" data-amount="2000" onclick="showDaySales('tuesday')"></div>
+                  <div class="bar" style="height: 30%;" data-day="wed" data-amount="1000" onclick="showDaySales('wednesday')"></div>
+                  <div class="bar" style="height: 45%;" data-day="thu" data-amount="1500" onclick="showDaySales('thursday')"></div>
+                  <div class="bar" style="height: 75%;" data-day="fri" data-amount="2500" onclick="showDaySales('friday')"></div>
+                  <div class="bar" style="height: 90%;" data-day="sat" data-amount="3000" onclick="showDaySales('saturday')"></div>
+                  <div class="bar" style="height: 50%;" data-day="sun" data-amount="1700" onclick="showDaySales('sunday')"></div>
+                  <div class="bar" style="height: 40%;" data-day="mon" data-amount="1300" onclick="showDaySales('monday')"></div>
                 </div>
                 <div class="chart-labels">
                   <span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span><span>Mon</span>
@@ -361,26 +638,7 @@
                 </tr>
               </thead>
               <tbody id="inventoryBody">
-                <tr>
-                  <td>Korean Spicy Bulgogi</td>
-                  <td>5 pcs</td>
-                  <td><span class="status sufficient">Sufficient</span></td>
-                </tr>
-                <tr>
-                  <td>Spaghetti</td>
-                  <td>2 pcs</td>
-                  <td><span class="status low">Low Stock</span></td>
-                </tr>
-                <tr>
-                  <td>Soda</td>
-                  <td>1 L</td>
-                  <td><span class="status restock">Need to Restock</span></td>
-                </tr>
-                <tr>
-                  <td>French Fries</td>
-                  <td>0 pcs</td>
-                  <td><span class="status out">Out of Stock</span></td>
-                </tr>
+                <!-- Inventory items will be loaded dynamically -->
               </tbody>
             </table>
           </div>
@@ -401,36 +659,7 @@
                 </tr>
               </thead>
               <tbody id="ordersBody">
-                <tr>
-                  <td>000052</td>
-                  <td>11:20 AM</td>
-                  <td>Mark V.</td>
-                  <td>₱532</td>
-                </tr>
-                <tr>
-                  <td>000051</td>
-                  <td>11:10 AM</td>
-                  <td>Anna S.</td>
-                  <td>₱346</td>
-                </tr>
-                <tr>
-                  <td>000048</td>
-                  <td>07:52 AM</td>
-                  <td>Ellen G.</td>
-                  <td>₱188</td>
-                </tr>
-                <tr>
-                  <td>000047</td>
-                  <td>09:03 AM</td>
-                  <td>Ellen E.</td>
-                  <td>₱245</td>
-                </tr>
-                <tr>
-                  <td>000046</td>
-                  <td>03:55 AM</td>
-                  <td>Ellen G.</td>
-                  <td>₱189</td>
-                </tr>
+                <!-- Orders will be loaded dynamically -->
               </tbody>
             </table>
           </div>
@@ -444,18 +673,988 @@
               <thead>
                 <tr>
                   <th>Item</th>
-                  <th>Total</th>
+                  <th>Total Sold</th>
                   <th>Status</th>
                 </tr>
               </thead>
               <tbody id="topSellingBody">
-                <tr><td>Korean Spicy Bulgogi (Pork)</td><td>158</td><td><span class="status sufficient">Sufficient</span></td></tr>
-                <tr><td>Korean Salt and Pepper (Pork)</td><td>158</td><td><span class="status sufficient">Sufficient</span></td></tr>
-                <tr><td>Crispy Pork Lechon Kawali</td><td>158</td><td><span class="status low">Low Stock</span></td></tr>
+                <!-- Top selling items will be loaded dynamically -->
               </tbody>
             </table>
           </div>
         </div>
       </div>
+
+      <!-- INVENTORY MANAGEMENT SECTION -->
+      <div id="inventorySection" class="section-content">
+        <div class="section-header">
+          <h2>Inventory Management</h2>
+          <div class="inventory-controls">
+            <button class="btn-primary" onclick="showRestockModal()">
+              <i class="fas fa-plus"></i> Restock Items
+            </button>
+            <button class="btn-secondary" onclick="exportInventory()">
+              <i class="fas fa-download"></i> Export
+            </button>
+          </div>
+        </div>
+        
+        <div class="inventory-summary">
+          <div class="summary-card">
+            <h3>Total Items</h3>
+            <p id="totalInventoryItems">0</p>
+          </div>
+          <div class="summary-card">
+            <h3>Low Stock</h3>
+            <p id="lowStockCount" class="warning">0</p>
+          </div>
+          <div class="summary-card">
+            <h3>Out of Stock</h3>
+            <p id="outOfStockCount" class="danger">0</p>
+          </div>
+          <div class="summary-card">
+            <h3>Total Value</h3>
+            <p id="inventoryValue">₱0.00</p>
+          </div>
+        </div>
+        
+        <div class="inventory-filters">
+          <div class="filter-group">
+            <label>Filter by Status:</label>
+            <select id="statusFilter" onchange="filterInventory()">
+              <option value="all">All Items</option>
+              <option value="sufficient">Sufficient</option>
+              <option value="low">Low Stock</option>
+              <option value="critical">Critical</option>
+              <option value="out">Out of Stock</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Filter by Category:</label>
+            <select id="categoryFilter" onchange="filterInventory()">
+              <option value="all">All Categories</option>
+              <option value="food">Food</option>
+              <option value="drinks">Drinks</option>
+              <option value="snacks">Snacks</option>
+              <option value="desserts">Desserts</option>
+              <option value="combo">Combo Meals</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <input type="text" id="inventorySearch" placeholder="Search inventory..." onkeyup="searchInventory(this.value)">
+          </div>
+        </div>
+        
+        <div class="inventory-grid" id="inventoryGrid">
+          <!-- Inventory items will be loaded here -->
+        </div>
+      </div>
+      
+      <div id="salesSection" class="section-content">
+        <h2>Sales Reports</h2>
+        <div class="sales-content">
+          <p>Sales reporting features coming soon!</p>
+        </div>
+      </div>
+      
+      <div id="historySection" class="section-content">
+        <h2>Order History</h2>
+        <div class="history-content">
+          <p>Order history features coming soon!</p>
+        </div>
+      </div>
+      
+      <div id="staffSection" class="section-content">
+        <h2>Staff Management</h2>
+        <div class="staff-content">
+          <p>Staff management features coming soon!</p>
+        </div>
+      </div>
+      
+      <div id="menuSection" class="section-content">
+        <h2>Menu Management</h2>
+        <div id="menuManagementContainer">
+          <p>Use the sidebar to manage products or click the + button to add new products.</p>
+        </div>
+      </div>
+      
+      <div id="settingsSection" class="section-content">
+        <h2>Settings</h2>
+        <div class="settings-content">
+          <p>Settings features coming soon!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Restock Modal -->
+  <div class="product-modal" id="restockModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Restock Items</h3>
+        <button class="close-modal" onclick="closeRestockModal()">&times;</button>
+      </div>
+      <div id="restockContent">
+        <!-- Restock form will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+<script>
+// ==================== UTILITY FUNCTIONS ====================
+function escapeHTML(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function sanitizeInput(input) {
+  return input.toString().replace(/[&<>"'`]/g, function(match) {
+    return {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#x27;',
+      '`': '&#x60;'
+    }[match];
+  });
+}
+
+function validateProduct(data) {
+  const errors = [];
+  
+  if (!data.name || data.name.trim().length < 2) {
+    errors.push('Product name must be at least 2 characters');
+  }
+  
+  if (!data.price || data.price <= 0) {
+    errors.push('Price must be greater than 0');
+  }
+  
+  if (!data.category) {
+    errors.push('Category is required');
+  }
+  
+  if (data.stock < 0 || isNaN(data.stock)) {
+    errors.push('Stock must be a positive number');
+  }
+  
+  return errors;
+}
+
+// ==================== GLOBAL VARIABLES ====================
+let products = [];
+let editingProductId = null;
+let searchTimeout = null;
+
+// ==================== UI UTILITIES ====================
+function showLoading(show = true) {
+  const overlay = document.getElementById('loadingOverlay');
+  if (overlay) {
+    overlay.classList.toggle('active', show);
+  }
+}
+
+function showToast(message, type = 'success', duration = 3000) {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.textContent = message;
+  toast.setAttribute('role', 'alert');
+  
+  container.appendChild(toast);
+  
+  setTimeout(() => {
+    toast.style.animation = 'slideIn 0.3s ease reverse';
+    setTimeout(() => toast.remove(), 300);
+  }, duration);
+}
+
+// ==================== PRODUCT MANAGEMENT ====================
+function showAddProductModal() {
+  editingProductId = null;
+  document.getElementById('productForm').reset();
+  document.querySelector('.modal-header h3').textContent = 'Add New Product';
+  document.getElementById('submitBtn').textContent = 'Save Product';
+  productModal.classList.add('active');
+}
+
+function showEditProductModal(productId) {
+  const product = products.find(p => p.id === productId);
+  if (!product) {
+    showToast('Product not found', 'error');
+    return;
+  }
+  
+  editingProductId = productId;
+  document.getElementById('productName').value = escapeHTML(product.name);
+  document.getElementById('productPrice').value = product.price;
+  document.getElementById('productCategory').value = product.category;
+  document.getElementById('productDescription').value = escapeHTML(product.description || '');
+  document.getElementById('productStock').value = product.stock;
+  document.getElementById('productSold').value = product.sold || 0;
+  document.getElementById('productImage').value = product.image || '';
+  
+  document.querySelector('.modal-header h3').textContent = 'Edit Product';
+  document.getElementById('submitBtn').textContent = 'Update Product';
+  productModal.classList.add('active');
+}
+
+function closeProductModal() {
+  productModal.classList.remove('active');
+  editingProductId = null;
+}
+
+function saveProduct(event) {
+  event.preventDefault();
+  
+  const productData = {
+    name: document.getElementById('productName').value.trim(),
+    price: parseFloat(document.getElementById('productPrice').value),
+    category: document.getElementById('productCategory').value,
+    description: document.getElementById('productDescription').value.trim(),
+    stock: parseInt(document.getElementById('productStock').value),
+    sold: parseInt(document.getElementById('productSold').value) || 0,
+    image: document.getElementById('productImage').value.trim()
+  };
+  
+  // Validate data
+  const errors = validateProduct(productData);
+  if (errors.length > 0) {
+    showToast(errors[0], 'error');
+    return;
+  }
+  
+  showLoading(true);
+  
+  setTimeout(() => {
+    try {
+      const product = {
+        id: editingProductId || Date.now().toString(),
+        ...productData,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+      
+      if (!product.image) {
+        product.image = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDIwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNGMEYwRjAiLz48cGF0aCBkPSJNNzUgNzVMMTI1IDEyNUwxMjUgNzVMNzUgMTI1WiIgZmlsbD0iI0NDQyIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjYwIiByPSIxNSIgZmlsbD0iI0NDQyIvPjwvc3ZnPg==';
+      }
+      
+      if (editingProductId) {
+        const index = products.findIndex(p => p.id === editingProductId);
+        if (index !== -1) {
+          products[index] = product;
+          showToast('Product updated successfully!', 'success');
+        }
+      } else {
+        products.push(product);
+        showToast('Product added successfully!', 'success');
+      }
+      
+      localStorage.setItem('cafe_products', JSON.stringify(products));
+      localStorage.setItem('cafe_last_update', new Date().toISOString());
+      
+      closeProductModal();
+      loadProducts();
+      updateDashboardStats();
+      updateInventory();
+      updateTopSelling();
+      
+    } catch (error) {
+      showToast('Error saving product: ' + error.message, 'error');
+      console.error('Save error:', error);
+    } finally {
+      showLoading(false);
+    }
+  }, 500);
+}
+
+function deleteProduct(productId) {
+  if (!confirm('Are you sure you want to delete this product? This action cannot be undone.')) {
+    return;
+  }
+  
+  showLoading(true);
+  
+  setTimeout(() => {
+    try {
+      const originalLength = products.length;
+      products = products.filter(p => p.id !== productId);
+      
+      if (products.length < originalLength) {
+        localStorage.setItem('cafe_products', JSON.stringify(products));
+        showToast('Product deleted successfully!', 'success');
+        loadProducts();
+        updateDashboardStats();
+        updateInventory();
+        updateTopSelling();
+      } else {
+        showToast('Product not found', 'error');
+      }
+    } catch (error) {
+      showToast('Error deleting product', 'error');
+      console.error('Delete error:', error);
+    } finally {
+      showLoading(false);
+    }
+  }, 300);
+}
+
+function viewProductDetails(productId) {
+  const product = products.find(p => p.id === productId);
+  if (!product) return;
+  
+  const details = `
+    Product: ${escapeHTML(product.name)}
+    Price: ₱${product.price.toFixed(2)}
+    Category: ${product.category}
+    Stock: ${product.stock}
+    Sold: ${product.sold || 0}
+    Revenue: ₱${((product.price || 0) * (product.sold || 0)).toFixed(2)}
+    Added: ${new Date(product.createdAt).toLocaleDateString()}
+  `;
+  
+  alert(details);
+}
+
+// ==================== DATA LOADING ====================
+function loadProducts() {
+  const menuContainer = document.getElementById('menuContainer');
+  if (!menuContainer) return;
+  
+  try {
+    const savedProducts = localStorage.getItem('cafe_products');
+    if (savedProducts) {
+      products = JSON.parse(savedProducts);
+    }
+  } catch (error) {
+    console.error('Error loading products:', error);
+    products = [];
+  }
+  
+  if (products.length === 0) {
+    menuContainer.innerHTML = '<p class="no-products">No products found. Add your first product!</p>';
+    return;
+  }
+
+}
+
+function updateDashboardStats() {
+  document.getElementById('totalProducts').textContent = products.length;
+  
+  const totalRevenue = products.reduce((sum, product) => {
+    return sum + (product.price * (product.sold || 0));
+  }, 0);
+  document.getElementById('totalRevenue').textContent = totalRevenue.toFixed(2);
+  
+  document.getElementById('totalOrders').textContent = 
+    products.reduce((sum, p) => sum + (p.sold || 0), 0);
+  document.getElementById('totalCustomers').textContent = 
+    Math.floor(Math.random() * 100) + 50;
+}
+
+function updateInventory() {
+  const inventoryBody = document.getElementById('inventoryBody');
+  if (!inventoryBody) return;
+  
+  if (products.length === 0) {
+    inventoryBody.innerHTML = '<tr><td colspan="3" style="text-align: center;">No inventory items</td></tr>';
+    return;
+  }
+  
+  // Get low stock items (less than 5)
+  const inventoryItems = products.map(product => {
+    let status = 'sufficient';
+    if (product.stock === 0) status = 'out';
+    else if (product.stock < 3) status = 'restock';
+    else if (product.stock < 5) status = 'low';
+    
+    return {
+      item: escapeHTML(product.name),
+      stock: `${product.stock} pcs`,
+      status: status
+    };
+  }).slice(0, 5); // Show only top 5
+  
+  inventoryBody.innerHTML = inventoryItems.map(item => `
+    <tr onclick="alert('Inventory details for: ${item.item}')">
+      <td>${item.item}</td>
+      <td>${item.stock}</td>
+      <td><span class="status ${item.status}">${getStatusText(item.status)}</span></td>
+    </tr>
+  `).join('');
+}
+
+function updateOrders() {
+  const ordersBody = document.getElementById('ordersBody');
+  if (!ordersBody) return;
+  
+  const recentOrders = [
+    { id: '000052', time: '11:20 AM', customer: 'Mark V.', total: 532 },
+    { id: '000051', time: '11:10 AM', customer: 'Anna S.', total: 346 },
+    { id: '000048', time: '07:52 AM', customer: 'Ellen G.', total: 188 },
+    { id: '000047', time: '09:03 AM', customer: 'Ellen E.', total: 245 },
+    { id: '000046', time: '03:55 AM', customer: 'Ellen G.', total: 189 }
+  ];
+  
+  ordersBody.innerHTML = recentOrders.map(order => `
+    <tr onclick="viewOrderDetails('${order.id}')">
+      <td>${order.id}</td>
+      <td>${order.time}</td>
+      <td>${order.customer}</td>
+      <td>₱${order.total}</td>
+    </tr>
+  `).join('');
+}
+
+function updateTopSelling() {
+  const topSellingBody = document.getElementById('topSellingBody');
+  if (!topSellingBody) return;
+  
+  if (products.length === 0) {
+    topSellingBody.innerHTML = '<tr><td colspan="3" style="text-align: center;">No sales data</td></tr>';
+    return;
+  }
+  
+  const topProducts = [...products]
+    .sort((a, b) => (b.sold || 0) - (a.sold || 0))
+    .slice(0, 3)
+    .map(product => {
+      let status = 'sufficient';
+      if (product.stock === 0) status = 'out';
+      else if (product.stock < 3) status = 'restock';
+      
+      return {
+        name: escapeHTML(product.name),
+        sold: product.sold || 0,
+        status: status
+      };
+    });
+  
+  topSellingBody.innerHTML = topProducts.map(product => `
+    <tr onclick="alert('Sales details for: ${product.name}')">
+      <td>${product.name}</td>
+      <td>${product.sold}</td>
+      <td><span class="status ${product.status}">${getStatusText(product.status)}</span></td>
+    </tr>
+  `).join('');
+}
+
+function getStatusText(status) {
+  const statusMap = {
+    sufficient: "Sufficient",
+    low: "Low Stock",
+    restock: "Need Restock",
+    out: "Out of Stock"
+  };
+  return statusMap[status] || status;
+}
+
+// ==================== INVENTORY MANAGEMENT ====================
+function loadInventorySection() {
+  if (products.length === 0) {
+    document.getElementById('inventoryGrid').innerHTML = '<p class="no-products">No inventory items found.</p>';
+    return;
+  }
+  
+  // Update summary cards
+  const totalItems = products.length;
+  const lowStock = products.filter(p => p.stock < 5 && p.stock > 0).length;
+  const outOfStock = products.filter(p => p.stock === 0).length;
+  const totalValue = products.reduce((sum, p) => sum + (p.price * p.stock), 0);
+  
+  document.getElementById('totalInventoryItems').textContent = totalItems;
+  document.getElementById('lowStockCount').textContent = lowStock;
+  document.getElementById('outOfStockCount').textContent = outOfStock;
+  document.getElementById('inventoryValue').textContent = `₱${totalValue.toFixed(2)}`;
+  
+  // Load inventory items
+  filterInventory();
+}
+
+function filterInventory() {
+  const statusFilter = document.getElementById('statusFilter').value;
+  const categoryFilter = document.getElementById('categoryFilter').value;
+  
+  let filteredProducts = [...products];
+  
+  // Filter by status
+  if (statusFilter !== 'all') {
+    filteredProducts = filteredProducts.filter(product => {
+      let status = 'sufficient';
+      if (product.stock === 0) status = 'out';
+      else if (product.stock < 3) status = 'critical';
+      else if (product.stock < 5) status = 'low';
+      
+      return status === statusFilter;
+    });
+  }
+  
+  // Filter by category
+  if (categoryFilter !== 'all') {
+    filteredProducts = filteredProducts.filter(product => product.category === categoryFilter);
+  }
+  
+  displayInventoryItems(filteredProducts);
+}
+
+function searchInventory(query) {
+  const searchTerm = query.toLowerCase().trim();
+  const filteredProducts = products.filter(product => 
+    product.name.toLowerCase().includes(searchTerm) ||
+    product.category.toLowerCase().includes(searchTerm) ||
+    product.description?.toLowerCase().includes(searchTerm)
+  );
+  
+  displayInventoryItems(filteredProducts);
+}
+
+function displayInventoryItems(items) {
+  const inventoryGrid = document.getElementById('inventoryGrid');
+  
+  if (items.length === 0) {
+    inventoryGrid.innerHTML = '<p class="no-products">No items match your filters.</p>';
+    return;
+  }
+  
+  inventoryGrid.innerHTML = items.map(product => {
+    // Determine status
+    let status = 'sufficient';
+    let statusClass = '';
+    let statusText = 'Sufficient';
+    
+    if (product.stock === 0) {
+      status = 'out';
+      statusClass = 'out-of-stock';
+      statusText = 'Out of Stock';
+    } else if (product.stock < 3) {
+      status = 'critical';
+      statusClass = 'low-stock';
+      statusText = 'Critical';
+    } else if (product.stock < 5) {
+      status = 'low';
+      statusClass = 'low-stock';
+      statusText = 'Low Stock';
+    }
+    
+    // Calculate value
+    const itemValue = product.price * product.stock;
+    
+    return `
+      <div class="inventory-item ${statusClass}" onclick="showRestockModal('${product.id}')">
+        <div class="inventory-header">
+          <div class="inventory-name">${escapeHTML(product.name)}</div>
+          <div class="inventory-status status-${status}">${statusText}</div>
+        </div>
+        
+        <div class="inventory-details">
+          <div class="detail-item">
+            <span class="detail-label">Category</span>
+            <span class="detail-value">${product.category}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Current Stock</span>
+            <span class="detail-value">${product.stock} units</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price</span>
+            <span class="detail-value">₱${product.price.toFixed(2)}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Item Value</span>
+            <span class="detail-value">₱${itemValue.toFixed(2)}</span>
+          </div>
+        </div>
+        
+        <div class="inventory-actions">
+          <button class="btn-small edit" onclick="event.stopPropagation(); showEditProductModal('${product.id}')">
+            <i class="fas fa-edit"></i> Edit
+          </button>
+          <button class="btn-small" onclick="event.stopPropagation(); adjustStock('${product.id}', 10)">
+            <i class="fas fa-plus"></i> Add 10
+          </button>
+          <button class="btn-small delete" onclick="event.stopPropagation(); setZeroStock('${product.id}')">
+            <i class="fas fa-times"></i> Set Zero
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function showRestockModal(productId = null) {
+  const modal = document.getElementById('restockModal');
+  const content = document.getElementById('restockContent');
+  
+  if (productId) {
+    // Restock specific product
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
+    
+    content.innerHTML = `
+      <h4>Restock: ${escapeHTML(product.name)}</h4>
+      <div class="form-group">
+        <label>Current Stock: ${product.stock} units</label>
+        <input type="number" id="restockQuantity" min="1" max="1000" value="10" placeholder="Quantity to add">
+      </div>
+      <div class="form-group">
+        <label>New Total Stock: <span id="newTotal">${product.stock + 10}</span> units</label>
+      </div>
+      <div class="form-actions">
+        <button class="btn-secondary" onclick="closeRestockModal()">Cancel</button>
+        <button class="btn-primary" onclick="restockProduct('${productId}', document.getElementById('restockQuantity').value)">
+          Confirm Restock
+        </button>
+      </div>
+    `;
+    
+    // Update new total when quantity changes
+    document.getElementById('restockQuantity').addEventListener('input', function(e) {
+      const quantity = parseInt(e.target.value) || 0;
+      document.getElementById('newTotal').textContent = product.stock + quantity;
+    });
+  } else {
+    // Bulk restock
+    content.innerHTML = `
+      <h4>Bulk Restock</h4>
+      <p>Select products to restock:</p>
+      <div style="max-height: 300px; overflow-y: auto;">
+        ${products.map(product => `
+          <div class="restock-item">
+            <label style="display: flex; align-items: center; gap: 10px; margin: 10px 0;">
+              <input type="checkbox" value="${product.id}" ${product.stock < 5 ? 'checked' : ''}>
+              <span>${escapeHTML(product.name)} (Current: ${product.stock})</span>
+            </label>
+            <input type="number" id="qty_${product.id}" min="1" max="100" value="10" style="width: 80px; margin-left: 30px;" 
+                   ${product.stock < 5 ? '' : 'disabled'}>
+          </div>
+        `).join('')}
+      </div>
+      <div class="form-actions">
+        <button class="btn-secondary" onclick="closeRestockModal()">Cancel</button>
+        <button class="btn-primary" onclick="bulkRestock()">
+          Restock Selected
+        </button>
+      </div>
+    `;
+    
+    // Enable/disable quantity inputs based on checkbox
+    content.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+      checkbox.addEventListener('change', function() {
+        const qtyInput = document.getElementById(`qty_${this.value}`);
+        qtyInput.disabled = !this.checked;
+      });
+    });
+  }
+  
+  modal.classList.add('active');
+}
+
+function closeRestockModal() {
+  document.getElementById('restockModal').classList.remove('active');
+}
+
+function restockProduct(productId, quantity) {
+  const product = products.find(p => p.id === productId);
+  if (!product) return;
+  
+  const qty = parseInt(quantity);
+  if (isNaN(qty) || qty <= 0) {
+    showToast('Please enter a valid quantity', 'error');
+    return;
+  }
+  
+  product.stock += qty;
+  product.updatedAt = new Date().toISOString();
+  
+  localStorage.setItem('cafe_products', JSON.stringify(products));
+  showToast(`Added ${qty} units to ${product.name}`, 'success');
+  
+  closeRestockModal();
+  loadInventorySection();
+  updateInventory();
+  loadProducts();
+}
+
+function bulkRestock() {
+  const checkboxes = document.querySelectorAll('#restockContent input[type="checkbox"]:checked');
+  let updatedCount = 0;
+  
+  checkboxes.forEach(checkbox => {
+    const productId = checkbox.value;
+    const qtyInput = document.getElementById(`qty_${productId}`);
+    const qty = parseInt(qtyInput.value) || 0;
+    
+    if (qty > 0) {
+      const product = products.find(p => p.id === productId);
+      if (product) {
+        product.stock += qty;
+        product.updatedAt = new Date().toISOString();
+        updatedCount++;
+      }
+    }
+  });
+  
+  if (updatedCount > 0) {
+    localStorage.setItem('cafe_products', JSON.stringify(products));
+    showToast(`Restocked ${updatedCount} products`, 'success');
+    
+    closeRestockModal();
+    loadInventorySection();
+    updateInventory();
+    loadProducts();
+  } else {
+    showToast('No products selected or invalid quantities', 'error');
+  }
+}
+
+function adjustStock(productId, amount) {
+  const product = products.find(p => p.id === productId);
+  if (!product) return;
+  
+  product.stock += amount;
+  if (product.stock < 0) product.stock = 0;
+  
+  product.updatedAt = new Date().toISOString();
+  localStorage.setItem('cafe_products', JSON.stringify(products));
+  
+  showToast(`Stock adjusted by ${amount} for ${product.name}`, 'success');
+  loadInventorySection();
+  updateInventory();
+  loadProducts();
+}
+
+function setZeroStock(productId) {
+  if (!confirm('Set stock to zero? This will mark the item as out of stock.')) return;
+  
+  const product = products.find(p => p.id === productId);
+  if (!product) return;
+  
+  product.stock = 0;
+  product.updatedAt = new Date().toISOString();
+  localStorage.setItem('cafe_products', JSON.stringify(products));
+  
+  showToast(`${product.name} marked as out of stock`, 'warning');
+  loadInventorySection();
+  updateInventory();
+  loadProducts();
+}
+
+function exportInventory() {
+  const inventoryData = products.map(product => ({
+    name: product.name,
+    category: product.category,
+    price: product.price,
+    stock: product.stock,
+    sold: product.sold || 0,
+    value: product.price * product.stock,
+    status: product.stock === 0 ? 'Out of Stock' : product.stock < 5 ? 'Low Stock' : 'Sufficient'
+  }));
+  
+  const csvContent = [
+    ['Name', 'Category', 'Price', 'Stock', 'Sold', 'Value', 'Status'],
+    ...inventoryData.map(item => [
+      item.name,
+      item.category,
+      `₱${item.price.toFixed(2)}`,
+      item.stock,
+      item.sold,
+      `₱${item.value.toFixed(2)}`,
+      item.status
+    ])
+  ].map(row => row.join(',')).join('\n');
+  
+  const blob = new Blob([csvContent], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `inventory_${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  
+  showToast('Inventory exported to CSV', 'success');
+}
+
+// ==================== SEARCH FUNCTIONALITY ====================
+function debounceSearch(query) {
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(() => searchFood(query), 300);
+}
+
+function searchFood(query) {
+  const searchTerm = query.toLowerCase().trim();
+  const productItems = document.querySelectorAll('.product-item');
+  
+  if (!searchTerm) {
+    productItems.forEach(item => item.style.display = 'flex');
+    return;
+  }
+  
+  let found = false;
+  productItems.forEach(item => {
+    const name = item.querySelector('.product-name').textContent.toLowerCase();
+    const category = item.querySelector('.product-category').textContent.toLowerCase();
+    
+    if (name.includes(searchTerm) || category.includes(searchTerm)) {
+      item.style.display = 'flex';
+      found = true;
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+
+// ==================== SECTION MANAGEMENT ====================
+function showSection(sectionId) {
+  document.querySelectorAll('.section-content').forEach(section => {
+    section.classList.remove('active-section');
+  });
+  
+  document.querySelectorAll('.dashboard-menu a').forEach(link => {
+    link.classList.remove('active');
+  });
+  
+  const activeSection = document.getElementById(sectionId + 'Section');
+  const activeLink = document.querySelector(`.dashboard-menu a[onclick*="${sectionId}"]`);
+  
+  if (activeSection) {
+    activeSection.classList.add('active-section');
+  }
+  
+  if (activeLink) {
+    activeLink.classList.add('active');
+  }
+  
+  switch(sectionId) {
+    case 'dashboard':
+      updateDashboardStats();
+      updateInventory();
+      updateOrders();
+      updateTopSelling();
+      break;
+    case 'inventory':
+      loadInventorySection();
+      break;
+    case 'menu':
+      loadProducts();
+      break;
+  }
+}
+
+// ==================== EVENT HANDLERS ====================
+function showDaySales(day) {
+  const daySales = {
+    monday: 1300,
+    tuesday: 2000,
+    wednesday: 1000,
+    thursday: 1500,
+    friday: 2500,
+    saturday: 3000,
+    sunday: 1700
+  };
+  
+  alert(`Sales for ${day.charAt(0).toUpperCase() + day.slice(1)}:\n₱${daySales[day.toLowerCase()] || 0}\n\nClick OK to view detailed breakdown.`);
+}
+
+function viewAllOrders() {
+  showToast('Opening all orders view...', 'info');
+}
+
+function viewOrderDetails(orderId) {
+  alert(`Order Details for ${orderId}\n\nStatus: Completed\nPayment: Cash\nItems: 3 products\nClick OK to view receipt.`);
+}
+
+function handleLogout() {
+  if (confirm('Are you sure you want to logout?')) {
+    showLoading(true);
+    setTimeout(() => {
+      showToast('Logged out successfully!', 'success');
+      showLoading(false);
+      setTimeout(() => {
+        alert('Redirecting to login page...');
+      }, 1000);
+    }, 1000);
+  }
+}
+
+// ==================== INITIALIZATION ====================
+document.addEventListener('DOMContentLoaded', function() {
+  // Initialize with sample data if empty
+  try {
+    const savedProducts = localStorage.getItem('cafe_products');
+    if (!savedProducts || JSON.parse(savedProducts).length === 0) {
+      const sampleProducts = [
+        {
+          id: '1',
+          name: 'Korean Spicy Bulgogi',
+          price: 120,
+          category: 'food',
+          description: 'Spicy Korean-style pork bulgogi with rice',
+          stock: 15,
+          sold: 45,
+          image: '',
+          createdAt: '2024-01-15T10:30:00Z',
+          updatedAt: '2024-01-15T10:30:00Z'
+        },
+        {
+          id: '2',
+          name: 'Iced Coffee',
+          price: 75,
+          category: 'drinks',
+          description: 'Cold brewed coffee with milk',
+          stock: 30,
+          sold: 28,
+          image: '',
+          createdAt: '2024-01-15T10:30:00Z',
+          updatedAt: '2024-01-15T10:30:00Z'
+        },
+        {
+          id: '3',
+          name: 'French Fries',
+          price: 65,
+          category: 'snacks',
+          description: 'Crispy golden fries with ketchup',
+          stock: 2,
+          sold: 32,
+          image: '',
+          createdAt: '2024-01-15T10:30:00Z',
+          updatedAt: '2024-01-15T10:30:00Z'
+        }
+      ];
+      localStorage.setItem('cafe_products', JSON.stringify(sampleProducts));
+    }
+  } catch (error) {
+    console.error('Error initializing sample data:', error);
+  }
+  
+  // Load initial data
+  loadProducts();
+  updateDashboardStats();
+  updateInventory();
+  updateOrders();
+  updateTopSelling();
+  
+  // Add keyboard shortcuts
+  document.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'n') {
+      e.preventDefault();
+      showAddProductModal();
+    }
+    
+    if (e.key === 'Escape') {
+      closeProductModal();
+      closeRestockModal();
+    }
+  });
+  
+  // Show welcome message
+  setTimeout(() => {
+    showToast('Welcome to Admin Dashboard!', 'info', 2000);
+  }, 500);
+});
+</script>
 </body>
 </html>
